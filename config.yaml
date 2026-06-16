@@ -1,0 +1,39 @@
+# Configuration for Customer Segmentation Project
+
+data:
+  raw_dir: "data/raw"
+  raw_file: "Mall_Customers.csv"
+  processed_dir: "data/processed"
+  processed_file: "scaled_features.csv"
+
+clustering:
+  kmeans:
+    n_clusters: 4
+    init: "k-means++"
+    n_init: 10
+    max_iter: 300
+  
+  hierarchical:
+    n_clusters: 4
+    linkage: "ward"
+  
+  dbscan:
+    eps: 0.5
+    min_samples: 5
+  
+  gmm:
+    n_components: 4
+    covariance_type: "full"
+
+evaluation:
+  test_split: 0.2
+  random_state: 42
+
+visualization:
+  style: "seaborn-v0_8-darkgrid"
+  dpi: 300
+  figsize: [10, 8]
+
+models:
+  save_dir: "models"
+  format: "pkl"
